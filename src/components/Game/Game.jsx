@@ -1,32 +1,32 @@
 import Information from "../Information/Information";
 import Field from "../Field/Field";
-import { store } from "../../store";
+import { useSelector, useDispatch } from "react-redux";
 
 const Game = () => {
+  const dispatch = useDispatch();
+  const field = useSelector((state) => state.field);
+  const currentPlayer = useSelector((state) => state.currentPlayer);
+  const isGameEnded = useSelector((state) => state.isGameEnded);
+  const isDraw = useSelector((state) => state.isDraw);
+
   const handleCellClick = (index) => {
-    store.dispatch({ type: "CELL_CLICK", payload: { index } });
+    if (field[index] || isGameEnded) return;
 
-    const state = store.getState();
-
-    if (!state.isGameEnded) {
-      store.dispatch({ type: "SWITCH_PLAYER" });
-    }
+    dispatch({ type: "CELL_CLICK", payload: { index } });
   };
 
   const resetGame = () => {
-    store.dispatch({ type: "RESET_GAME" });
+    dispatch({ type: "RESET_GAME" });
   };
-
-  const state = store.getState();
 
   return (
     <div className="game">
       <Information
-        currentPlayer={state.currentPlayer}
-        isGameEnded={state.isGameEnded}
-        isDraw={state.isDraw}
+        currentPlayer={currentPlayer}
+        isGameEnded={isGameEnded}
+        isDraw={isDraw}
       />
-      <Field field={state.field} onCellClick={handleCellClick} />
+      <Field field={field} onCellClick={handleCellClick} />
       <button onClick={resetGame} className="reset-button">
         Начать заново.
       </button>

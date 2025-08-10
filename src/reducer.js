@@ -35,12 +35,18 @@ export const reducer = (state = initialState, action) => {
 
       const hasWon = checkWin(newField, state.currentPlayer);
       const draw = !newField.includes("");
+      const isGameOver = hasWon || draw;
 
       return {
         ...state,
         field: newField,
-        isGameEnded: hasWon || draw,
+        isGameEnded: isGameOver,
         isDraw: draw && !hasWon,
+        currentPlayer: isGameOver
+          ? state.currentPlayer
+          : state.currentPlayer === "X"
+            ? "O"
+            : "X",
       };
     }
 
